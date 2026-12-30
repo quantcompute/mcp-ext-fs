@@ -26,6 +26,7 @@ extension id, error codes and `_meta` key are provisional.
 Reference implementations live outside the packages directory:
 
 - [`reference/localfs`](reference/localfs) (`@modelcontextprotocol/ext-fs-localfs`) — the `myfs` / `localfs://` stdio server
+- [`reference/memory`](reference/memory) (`@modelcontextprotocol/ext-fs-memory`) — ephemeral `mem:///` stdio server backed by `memoryStore`
 - [`reference/nodefs`](reference/nodefs) (`@modelcontextprotocol/ext-fs-nodefs`) — `nodeFileSystemStore({ root })`, revisions, atomic CAS, directory listing
 - [`reference/sftp`](reference/sftp) (`@modelcontextprotocol/ext-fs-sftp`) — standalone `sftp://` stdio server / CLI
 

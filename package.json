@@ -9,6 +9,7 @@
     "test": "vitest run",
     "check": "pnpm run build && pnpm run test",
     "localfs": "pnpm --filter @modelcontextprotocol/ext-fs-localfs run start",
+    "memory": "pnpm --filter @modelcontextprotocol/ext-fs-memory run start",
     "sftp": "pnpm --filter @modelcontextprotocol/ext-fs-sftp run start"
   },
   "devDependencies": {
