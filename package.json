@@ -12,7 +12,7 @@
     "sftp": "pnpm --filter @modelcontextprotocol/ext-fs-sftp run start"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/client": "catalog:",
     "@types/node": "^24.10.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.2"

@@ -4,12 +4,21 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@modelcontextprotocol/client':
+      specifier: 2.5.0
+      version: 2.5.0
+    '@modelcontextprotocol/server':
+      specifier: 2.5.0
+      version: 2.5.0
+
 importers:
 
   .:
     devDependencies:
       '@modelcontextprotocol/client':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       '@types/node':
         specifier: ^24.10.1
@@ -24,10 +33,10 @@ importers:
   packages/ext-fs:
     dependencies:
       '@modelcontextprotocol/client':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       '@modelcontextprotocol/server':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       zod:
         specifier: ^4.2.0
@@ -45,11 +54,11 @@ importers:
         specifier: workspace:*
         version: link:../sftp
       '@modelcontextprotocol/server':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
     devDependencies:
       '@modelcontextprotocol/client':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
 
   reference/nodefs:
@@ -67,14 +76,14 @@ importers:
         specifier: workspace:*
         version: link:../nodefs
       '@modelcontextprotocol/server':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       ssh2-sftp-client:
         specifier: ^13.0.1
         version: 13.0.1
     devDependencies:
       '@modelcontextprotocol/client':
-        specifier: 2.5.0
+        specifier: 'catalog:'
         version: 2.5.0
       '@types/ssh2':
         specifier: ^1.15.6

@@ -27,10 +27,10 @@
     "@modelcontextprotocol/ext-fs": "workspace:*",
     "@modelcontextprotocol/ext-fs-nodefs": "workspace:*",
     "@modelcontextprotocol/ext-fs-sftp": "workspace:*",
-    "@modelcontextprotocol/server": "2.5.0"
+    "@modelcontextprotocol/server": "catalog:"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/client": "catalog:",
     "@modelcontextprotocol/ext-fs": "workspace:*"
   }
 }
