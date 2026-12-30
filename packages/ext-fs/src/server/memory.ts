@@ -1,10 +1,7 @@
-import { Buffer } from 'node:buffer'
-import { createHash } from 'node:crypto'
-import { TextEncoder } from 'node:util'
-
-import { DIRECTORY_MIME_TYPE, type ChangeEntry, type Resource } from '../core/index.js'
+import { DIRECTORY_MIME_TYPE, decodeBase64, encodeBase64, type ChangeEntry, type Resource } from '../core/index.js'
 
 import { AlreadyExistsError, InvalidUriError, ResourceMissingError, RevisionMismatchError } from './errors.js'
+import { sha256Hex } from './sha256.js'
 import type { ResourceContentsInput, ResourceStore } from './types.js'
 
 export type MemorySeedValue = { text?: string; blob?: Uint8Array; mimeType?: string } | Uint8Array | string
@@ -23,10 +20,15 @@ interface EntryInput {
 }
 
 const encoder = new TextEncoder()
+const decoder = new TextDecoder()
 const PAGE_SIZE = 100
 
 function digest(mimeType: string | undefined, bytes: Uint8Array): string {
-    return `sha256:${createHash('sha256').update(mimeType ?? '').update('\0').update(bytes).digest('hex')}`
+    const prefix = encoder.encode(`${mimeType ?? ''}\0`)
+    const input = new Uint8Array(prefix.length + bytes.length)
+    input.set(prefix)
+    input.set(bytes, prefix.length)
+    return `sha256:${sha256Hex(input)}`
 }
 
 function parseUri(uri: string): URL {
@@ -107,7 +109,7 @@ function createLock(): <T>(uri: string, work: () => Promise<T> | T) => Promise<T
 
 function cursorOffset(cursor: string | undefined): number {
     if (cursor === undefined) return 0
-    const offset = Number(Buffer.from(cursor, 'base64').toString('utf8'))
+    const offset = Number(decoder.decode(decodeBase64(cursor)))
     return Number.isSafeInteger(offset) && offset >= 0 ? offset : 0
 }
 
@@ -231,7 +233,7 @@ export function memoryStore(seed: Record<string, MemorySeedValue> = {}): Resourc
             const next = start + PAGE_SIZE < sorted.length ? start + PAGE_SIZE : undefined
             return {
                 resources: page,
-                ...(next === undefined ? {} : { nextCursor: Buffer.from(String(next)).toString('base64') })
+                ...(next === undefined ? {} : { nextCursor: encodeBase64(encoder.encode(String(next))) })
             }
         }
     }

@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/ext-fs": "workspace:*",
-    "@modelcontextprotocol/ext-fs-node": "workspace:*",
+    "@modelcontextprotocol/ext-fs-nodefs": "workspace:*",
     "@modelcontextprotocol/server": "2.5.0",
     "ssh2-sftp-client": "^13.0.1"
   },

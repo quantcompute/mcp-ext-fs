@@ -1,5 +1,3 @@
-import { Buffer } from 'node:buffer'
-
 import type { McpServer, ServerExtension, ServerExtensionContext } from '@modelcontextprotocol/server'
 import { ProtocolError, ProtocolErrorCode, ResourceTemplate } from '@modelcontextprotocol/server'
 import {
@@ -17,6 +15,8 @@ import {
     DirectoryReadParamsSchema,
     StatParamsSchema,
     UpdateParamsSchema,
+    decodeBase64,
+    encodeBase64,
     type Contents,
     type Resource
 } from '../core/index.js'
@@ -88,7 +88,7 @@ function toStoreContents(contents: Contents): ResourceContentsInput {
     if ('text' in contents) {
         return contents.mimeType === undefined ? { text: contents.text } : { mimeType: contents.mimeType, text: contents.text }
     }
-    const blob = new Uint8Array(Buffer.from(contents.blob, 'base64'))
+    const blob = decodeBase64(contents.blob)
     return contents.mimeType === undefined ? { blob } : { mimeType: contents.mimeType, blob }
 }
 
@@ -104,7 +104,7 @@ function toResource(
         result.revision === undefined ? {} : { _meta: { [RESOURCE_REVISION_META_KEY]: result.revision } }
     const mimeType = result.mimeType === undefined ? {} : { mimeType: result.mimeType }
     if (result.blob !== undefined) {
-        return { uri, ...mimeType, ...meta, blob: Buffer.from(result.blob).toString('base64') }
+        return { uri, ...mimeType, ...meta, blob: encodeBase64(result.blob) }
     }
     return { uri, ...mimeType, ...meta, text: result.text ?? '' }
 }

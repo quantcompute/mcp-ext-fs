@@ -38,9 +38,9 @@ importers:
       '@modelcontextprotocol/ext-fs':
         specifier: workspace:*
         version: link:../../packages/ext-fs
-      '@modelcontextprotocol/ext-fs-node':
+      '@modelcontextprotocol/ext-fs-nodefs':
         specifier: workspace:*
-        version: link:../node
+        version: link:../nodefs
       '@modelcontextprotocol/ext-fs-sftp':
         specifier: workspace:*
         version: link:../sftp
@@ -52,7 +52,7 @@ importers:
         specifier: 2.5.0
         version: 2.5.0
 
-  reference/node:
+  reference/nodefs:
     dependencies:
       '@modelcontextprotocol/ext-fs':
         specifier: workspace:*
@@ -63,9 +63,9 @@ importers:
       '@modelcontextprotocol/ext-fs':
         specifier: workspace:*
         version: link:../../packages/ext-fs
-      '@modelcontextprotocol/ext-fs-node':
+      '@modelcontextprotocol/ext-fs-nodefs':
         specifier: workspace:*
-        version: link:../node
+        version: link:../nodefs
       '@modelcontextprotocol/server':
         specifier: 2.5.0
         version: 2.5.0

@@ -26,7 +26,7 @@ extension id, error codes and `_meta` key are provisional.
 Reference implementations live outside the packages directory:
 
 - [`reference/localfs`](reference/localfs) (`@modelcontextprotocol/ext-fs-localfs`) — the `myfs` / `localfs://` stdio server
-- [`reference/node`](reference/node) (`@modelcontextprotocol/ext-fs-node`) — `nodeFileSystemStore({ root })`, revisions, atomic CAS, directory listing
+- [`reference/nodefs`](reference/nodefs) (`@modelcontextprotocol/ext-fs-nodefs`) — `nodeFileSystemStore({ root })`, revisions, atomic CAS, directory listing
 - [`reference/sftp`](reference/sftp) (`@modelcontextprotocol/ext-fs-sftp`) — standalone `sftp://` stdio server / CLI
 
 ## Build
@@ -140,7 +140,7 @@ read-only semantics and security notes.
 ```ts
 import { McpServer } from '@modelcontextprotocol/server'
 import { createResourceOperationsExtension } from '@modelcontextprotocol/ext-fs/server'
-import { nodeFileSystemStore } from '@modelcontextprotocol/ext-fs-node'
+import { nodeFileSystemStore } from '@modelcontextprotocol/ext-fs-nodefs'
 import { createResourceOperationsClient, ResourceOperationsClient } from '@modelcontextprotocol/ext-fs/client'
 
 const server = new McpServer({ name: 'files', version: '1.0.0' }, {

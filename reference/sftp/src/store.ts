@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 import { TextDecoder } from 'node:util'
 
 import { DIRECTORY_MIME_TYPE, RESOURCE_REVISION_META_KEY, type ChangeEntry, type Resource } from '@modelcontextprotocol/ext-fs'
-import { isTextualMimeType, mimeTypeOf } from '@modelcontextprotocol/ext-fs-node'
+import { isTextualMimeType, mimeTypeOf } from '@modelcontextprotocol/ext-fs-nodefs'
 import {
     AlreadyExistsError,
     InvalidUriError,

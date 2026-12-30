@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/ext-fs": "workspace:*",
-    "@modelcontextprotocol/ext-fs-node": "workspace:*",
+    "@modelcontextprotocol/ext-fs-nodefs": "workspace:*",
     "@modelcontextprotocol/ext-fs-sftp": "workspace:*",
     "@modelcontextprotocol/server": "2.5.0"
   },

@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/server'
 import { RESOURCE_REVISION_META_KEY } from '@modelcontextprotocol/ext-fs'
-import { nodeFileSystemStore } from '@modelcontextprotocol/ext-fs-node'
+import { nodeFileSystemStore } from '@modelcontextprotocol/ext-fs-nodefs'
 import { createResourceOperationsExtension, type ResourceRoot } from '@modelcontextprotocol/ext-fs/server'
 import { SftpStore, sftpGuide, type SftpConnector } from '@modelcontextprotocol/ext-fs-sftp'
 
